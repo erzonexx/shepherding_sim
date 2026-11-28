@@ -1,0 +1,7 @@
+{
+  "status": "planned_not_connected",
+  "role": "candidate_generation",
+  "model_id": "Qwen/Qwen3.8-27B",
+  "required_run_metadata": ["served_model", "revision", "quantization", "prompt_version", "temperature", "token_budget", "latency", "hardware", "candidate_authority"],
+  "note": "A future adapter must pass the same observation and execution boundaries as other generators. This file does not load weights or start a server."
+}

@@ -1,0 +1,8 @@
+{
+  "status": "development_smoke_only",
+  "scenario": "configs/mixed_abc.json",
+  "seeds": [70, 71],
+  "controllers": ["legacy_rule", "rule_no_repair"],
+  "task_version": "legacy-first-entry-v1",
+  "note": "These are development scenes, not an untouched confirmatory test set."
+}

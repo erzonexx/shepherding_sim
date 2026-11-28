@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptive-shepherding-intelligence"
+version = "0.1.0"
+description = "Modular, reproducible shepherding control research"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["numpy>=1.24,<3"]
+
+[project.optional-dependencies]
+legacy = ["pandas>=2,<4", "pyarrow>=14", "matplotlib>=3.7", "openai>=3.8.0,<4", "httpx2[socks]"]
+dev = ["pytest>=8,<10", "jsonschema>=4,<5"]
+
+[project.scripts]
+asi = "shepherding.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = ".", shepherding = "src/shepherding"}
+py-modules = [
+  "config", "control_types", "detector", "dynamics", "environment", "execution_contract",
+  "experiment_audit", "forecast_selector", "high_level_controller", "low_level_controller",
+  "mode_forecast", "mpc_completion_controller", "mpc_component_ablation", "mpc_controller",
+  "realtime_clock", "realtime_controller", "realtime_joint_controller", "responses_api_backend",
+  "target_handoff", "vllm_backend", "vllm_input", "vllm_named_input"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["shepherding*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

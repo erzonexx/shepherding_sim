@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ASI v1 complete run manifest",
+  "description": "Manifest of an unpaced legacy-first-entry-v1 run. Use validate_run to also check family assignment, payload digests, and trace consistency.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "task_version", "family_id", "split", "seed", "controller",
+    "scenario", "clock", "provenance", "observation_access", "status", "sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "asi-run-v1"},
+    "task_version": {"const": "legacy-first-entry-v1"},
+    "family_id": {"$ref": "#/$defs/text"},
+    "split": {"enum": ["train", "validation", "test"]},
+    "seed": {"$ref": "#/$defs/nonnegativeInteger"},
+    "controller": {"$ref": "#/$defs/text"},
+    "scenario": {"$ref": "#/$defs/scenario"},
+    "clock": {"$ref": "#/$defs/clock"},
+    "provenance": {"$ref": "#/$defs/provenance"},
+    "observation_access": {"const": "positions_velocities_alarms_no_type_labels"},
+    "status": {"const": "complete"},
+    "sha256": {"$ref": "#/$defs/payloadDigests"}
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "digest": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+    "nonnegativeInteger": {"type": "integer", "minimum": 0},
+    "positiveInteger": {"type": "integer", "minimum": 1},
+    "positiveRate": {"type": "number", "exclusiveMinimum": 0},
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seed", "max_steps", "num_sheep", "num_abnormal_a", "num_abnormal_b",
+        "num_abnormal_c", "repair_enabled", "goal_retention_enabled", "nominal_hz", "overrides"
+      ],
+      "properties": {
+        "seed": {"$ref": "#/$defs/nonnegativeInteger"},
+        "max_steps": {"$ref": "#/$defs/positiveInteger"},
+        "num_sheep": {"$ref": "#/$defs/positiveInteger"},
+        "num_abnormal_a": {"$ref": "#/$defs/nonnegativeInteger"},
+        "num_abnormal_b": {"$ref": "#/$defs/nonnegativeInteger"},
+        "num_abnormal_c": {"$ref": "#/$defs/nonnegativeInteger"},
+        "repair_enabled": {"type": "boolean"},
+        "goal_retention_enabled": {"type": "boolean"},
+        "nominal_hz": {"$ref": "#/$defs/positiveRate"},
+        "overrides": {"type": "object"}
+      }
+    },
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "dynamics_unit", "nominal_hz"],
+      "properties": {
+        "mode": {"const": "unpaced"},
+        "dynamics_unit": {"const": "discrete_frame"},
+        "nominal_hz": {"$ref": "#/$defs/positiveRate"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["git_commit", "git_dirty", "source_sha256", "python", "numpy", "platform"],
+      "properties": {
+        "git_commit": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+        "git_dirty": {"type": ["boolean", "null"]},
+        "source_sha256": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/text"},
+          "additionalProperties": {"$ref": "#/$defs/digest"}
+        },
+        "python": {"$ref": "#/$defs/text"},
+        "numpy": {"$ref": "#/$defs/text"},
+        "platform": {"$ref": "#/$defs/text"}
+      }
+    },
+    "payloadDigests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["states.jsonl", "actions.jsonl", "truth.json", "metrics.json"],
+      "properties": {
+        "states.jsonl": {"$ref": "#/$defs/digest"},
+        "actions.jsonl": {"$ref": "#/$defs/digest"},
+        "truth.json": {"$ref": "#/$defs/digest"},
+        "metrics.json": {"$ref": "#/$defs/digest"}
+      }
+    }
+  }
+}

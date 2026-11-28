@@ -33,3 +33,18 @@ __pycache__/
 # IDEs and editors
 .vscode/*
 !.vscode/launch.json
+
+# ASI local environments, build products and research data
+.venv/
+.pytest_cache/
+.superpowers/
+*.egg-info/
+build/
+dist/
+__pypackages__/
+datasets/raw/
+datasets/processed/
+models/checkpoints/
+*.pt
+*.pth
+*.safetensors

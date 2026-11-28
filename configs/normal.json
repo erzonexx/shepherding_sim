@@ -1,0 +1,12 @@
+{
+  "seed": 70,
+  "max_steps": 2000,
+  "num_sheep": 20,
+  "num_abnormal_a": 0,
+  "num_abnormal_b": 0,
+  "num_abnormal_c": 0,
+  "repair_enabled": true,
+  "goal_retention_enabled": true,
+  "nominal_hz": 10.0,
+  "overrides": {}
+}
